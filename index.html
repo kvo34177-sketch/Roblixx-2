@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Roblixx 2</title>
+<style>
+:root{--bg:#101522;--panel:#1a2233;--panel2:#222d42;--line:#303d55;--text:#f6f8fc;--muted:#a8b4c8;--blue:#477cff;--cyan:#67e4d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}
+header{height:66px;position:sticky;top:0;z-index:5;background:#101522ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+nav{height:100%;max-width:1180px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:24px}.logo{font-size:23px;font-weight:950;letter-spacing:-1px;color:#fff;text-decoration:none}.logo span{color:var(--cyan)}.navlinks{display:flex;gap:20px}.navlinks a{color:var(--muted);text-decoration:none;font-weight:700}.navlinks a:hover,.navlinks a.active{color:#fff}.grow{flex:1}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:800;color:#fff;background:var(--panel2)}.btn.primary{background:linear-gradient(135deg,#477cff,#7657ed)}.btn.outline{background:transparent;border:1px solid #50617e}.btn:active{transform:scale(.98)}
+main{max-width:1180px;margin:auto;padding:24px 20px 60px}.page{display:none}.page.active{display:block}
+.hero{min-height:275px;border:1px solid #3b5280;border-radius:23px;padding:34px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(115deg,#18365b,#30467d 60%,#533d78)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:7%;top:-100px;background:#80e9dd;opacity:.14}.heroText{position:relative;z-index:1;max-width:620px}.eyebrow{color:#9af0e3;font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero p{color:#d5e0f5;max-width:520px}.heroBtns{display:flex;gap:10px;flex-wrap:wrap}.heroEmoji{position:absolute;right:9%;bottom:-18px;font-size:135px;filter:drop-shadow(0 20px 15px #0006);transform:rotate(-7deg)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.head h2{margin:0;font-size:22px}.head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#648cff}.cover{height:140px;display:grid;place-items:center;font-size:60px}.c1{background:linear-gradient(135deg,#205b60,#63b59b)}.c2{background:linear-gradient(135deg,#6d315b,#d46a79)}.c3{background:linear-gradient(135deg,#334a91,#91a4e8)}.c4{background:linear-gradient(135deg,#89512b,#d7aa52)}.c5{background:linear-gradient(135deg,#3e5270,#82a8ba)}.c6{background:linear-gradient(135deg,#59438c,#b28ad5)}
+.ginfo{padding:12px}.ginfo b{display:block}.meta{font-size:12px;color:var(--muted);margin-top:5px}.tag{display:inline-block;margin-top:8px;padding:3px 7px;border-radius:6px;background:#28395a;color:#c7d7ff;font-size:10px;font-weight:900}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.muted{color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
+.avatarLayout{display:grid;grid-template-columns:280px 1fr;gap:18px}.avatarStage{min-height:330px;border-radius:18px;background:radial-gradient(circle at 50% 35%,#435c87,#202c45 65%);display:grid;place-items:center;overflow:hidden}.avatarFigure{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 15px 12px #0005)}.headBox{width:90px;height:90px;border-radius:18px;background:#e8b77e;display:grid;place-items:center;font-size:52px;border:4px solid #fff2}.bodyBox{width:105px;height:115px;border-radius:15px;background:#477cff;margin-top:8px}.legs{display:flex;gap:9px}.legs i{display:block;width:43px;height:75px;background:#303d63;border-radius:9px;margin-top:7px}.controlGroup{margin:14px 0}.controlGroup label{display:block;font-weight:750;margin-bottom:7px}.options{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:35px;height:35px;border-radius:10px;border:3px solid #ffffff30}.swatch.selected{outline:3px solid white;outline-offset:2px}.faceBtn{font-size:22px;padding:7px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:white}.faceBtn.selected{border-color:var(--cyan);background:#28445a}
+.search{width:min(330px,100%);padding:10px 13px;background:#111a2a;border:1px solid var(--line);border-radius:11px;color:white;outline:none}.search:focus{border-color:#6b91ff}
+.form{max-width:440px;margin:25px auto}.form input{display:block;width:100%;padding:12px;margin:10px 0;background:#111a2a;border:1px solid var(--line);border-radius:10px;color:white}
+.notice{margin-top:14px;padding:12px;border-radius:12px;background:#192e4b;border:1px solid #35557e;color:#d2e1fb;font-size:12px}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#eef4ff;color:#172238;padding:11px 16px;border-radius:11px;font-weight:800;z-index:20;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.split{grid-template-columns:1fr}.heroEmoji{right:1%;font-size:95px;opacity:.7}.avatarLayout{grid-template-columns:1fr}.avatarStage{min-height:260px}}
+@media(max-width:480px){main{padding:16px 13px 40px}.hero{padding:24px 18px;min-height:300px}.heroEmoji{font-size:80px}.hero p{max-width:85%}.cover{height:105px;font-size:48px}.grid{gap:9px}.ginfo{padding:9px}.head{margin-top:23px}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="#" onclick="showPage('home');return false">ROBLIXX<span> 2</span></a>
+<div class="navlinks"><a href="#" class="active" data-page="home" onclick="showPage('home');return false">Trang chủ</a><a href="#" data-page="discover" onclick="showPage('discover');return false">Khám phá</a><a href="#" data-page="avatar" onclick="showPage('avatar');return false">Avatar</a><a href="#" data-page="create" onclick="showPage('create');return false">Sáng tạo</a></div>
+<div class="grow"></div><button class="btn" onclick="showPage('account')">Tài khoản</button>
+</nav></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="heroText"><div class="eyebrow">PLAY · CREATE · CONNECT</div><h1>Thế giới của<br>riêng bạn.</h1><p>Khám phá thế giới do cộng đồng tạo ra, tùy chỉnh avatar và bắt đầu cuộc phiêu lưu của riêng bạn.</p><div class="heroBtns"><button class="btn primary" onclick="showPage('discover')">Khám phá game →</button><button class="btn outline" onclick="showPage('create')">＋ Tạo trải nghiệm</button></div></div><div class="heroEmoji">🧱</div></div>
+<div class="head"><div><h2>Trải nghiệm nổi bật</h2><p>Chọn một thế giới để xem thông tin.</p></div><button class="btn" onclick="showPage('discover')">Xem tất cả</button></div>
+<div class="grid" id="homeGames"></div>
+<div class="split"><div class="panel"><h3>👋 Chào mừng đến Roblixx 2</h3><p class="muted">Một dự án cộng đồng lấy cảm hứng từ những trò chơi sandbox khối cổ điển.</p></div><div class="panel"><h3>🧩 Tự do sáng tạo</h3><p class="muted">Ý tưởng của bạn có thể trở thành một thế giới mà mọi người cùng khám phá.</p></div></div>
+</section>
+<section id="discover" class="page">
+<div class="head"><div><h2>Khám phá</h2><p>Tìm trải nghiệm yêu thích của bạn.</p></div><input class="search" id="search" placeholder="Tìm trò chơi..." oninput="renderGames()"></div><div class="grid" id="allGames"></div>
+</section>
+<section id="avatar" class="page">
+<div class="head"><div><h2>Avatar Studio</h2><p>Tạo diện mạo khối cổ điển của bạn.</p></div><button class="btn primary" onclick="saveAvatar()">Lưu avatar</button></div>
+<div class="avatarLayout"><div class="avatarStage"><div class="avatarFigure"><div class="headBox" id="avatarFace">🙂</div><div class="bodyBox" id="avatarBody"></div><div class="legs"><i></i><i></i></div></div></div>
+<div class="panel"><div class="controlGroup"><label>Khuôn mặt cổ điển</label><div class="options" id="faces"></div></div><div class="controlGroup"><label>Màu áo</label><div class="options" id="shirts"></div></div><div class="controlGroup"><label>Tên hiển thị</label><input class="search" id="displayName" maxlength="20" placeholder="Người chơi mới"></div><div class="notice">Avatar hiện được lưu trong trình duyệt của thiết bị này. Chưa có tài khoản máy chủ đồng bộ.</div></div></div>
+</section>
+<section id="create" class="page"><div class="head"><div><h2>Creator Hub</h2><p>Khu vực dành cho người sáng tạo trải nghiệm.</p></div></div><div class="panel"><h3>🚧 Công cụ tạo game đang được phát triển</h3><p class="muted">Phiên bản hiện tại là website giới thiệu và khám phá. Để cho người chơi tự tạo thế giới 3D, dự án cần thêm trình chỉnh sửa bản đồ, hệ thống lưu dữ liệu và máy chủ multiplayer.</p><button class="btn primary" onclick="toast('Đã ghi nhận: bạn muốn có công cụ tạo game!')">Tôi muốn tạo game</button></div></section>
+<section id="game" class="page"><button class="btn" onclick="showPage('discover')">← Quay lại khám phá</button><div class="panel" style="margin-top:16px"><div id="gameCover" style="font-size:90px;text-align:center;padding:35px;border-radius:14px;background:linear-gradient(135deg,#314c72,#4a3973)">🎮</div><h2 id="gameTitle">Trải nghiệm</h2><p id="gameDesc" class="muted"></p><button class="btn primary" onclick="toast('Đây là bản giới thiệu. Game 3D chưa được kết nối.')">▶ Chơi thử</button><div class="notice">Đây là trang giới thiệu trải nghiệm mẫu, chưa phải game multiplayer hoạt động.</div></div></section>
+<section id="account" class="page"><div class="panel form"><h2>Tài khoản Roblixx 2</h2><p class="muted">Bản demo giao diện — đăng nhập máy chủ chưa được tích hợp.</p><input placeholder="Tên người dùng"><input type="password" placeholder="Mật khẩu"><button class="btn primary" style="width:100%" onclick="toast('Đăng nhập sẽ được bổ sung khi có hệ thống tài khoản.')">Đăng nhập</button><button class="btn" style="width:100%;margin-top:8px" onclick="toast('Đăng ký sẽ được bổ sung khi có máy chủ.')">Tạo tài khoản</button></div></section>
+</main>
+<footer>© 2027 Roblixx 2 · Dự án độc lập, không liên kết với Roblox Corporation.</footer><div class="toast" id="toast"></div>
+<script>
+const games=[
+{name:'Mystery Mansion',type:'Bí ẩn · Sinh tồn',emoji:'🕵️',cover:'c1',desc:'Một dinh thự bí ẩn, nơi bạn cùng bạn bè tìm manh mối và khám phá điều kỳ lạ.'},
+{name:'Brookhaven Life',type:'Nhập vai · Thành phố',emoji:'🏡',cover:'c2',desc:'Khám phá thành phố, nhập vai và tạo câu chuyện của riêng bạn.'},
+{name:'Sky Obby',type:'Vượt chướng ngại',emoji:'🌈',cover:'c3',desc:'Vượt qua những chặng đường trên bầu trời và chinh phục thử thách.'},
+{name:'Blocky Tycoon',type:'Xây dựng · Mô phỏng',emoji:'🏗️',cover:'c4',desc:'Xây dựng cơ sở của bạn và phát triển một đế chế khối.'},
+{name:'Pixel Plaza',type:'Gặp gỡ · Khám phá',emoji:'🎡',cover:'c5',desc:'Một quảng trường vui nhộn để khám phá và gặp gỡ cộng đồng.'},
+{name:'Dream Island',type:'Phiêu lưu',emoji:'🏝️',cover:'c6',desc:'Đặt chân lên hòn đảo mơ ước và tìm những bí mật đang chờ.'}
+];
+function card(g){return `<article class="game" onclick="openGame('${g.name}')"><div class="cover ${g.cover}">${g.emoji}</div><div class="ginfo"><b>${g.name}</b><div class="meta">${g.type}</div><span class="tag">TRẢI NGHIỆM MẪU</span></div></article>`}
+function renderGames(){let q=(document.getElementById('search')?.value||'').toLowerCase();document.getElementById('allGames').innerHTML=games.filter(g=>g.name.toLowerCase().includes(q)||g.type.toLowerCase().includes(q)).map(card).join('')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='discover')renderGames()}
+function openGame(name){let g=games.find(x=>x.name===name);document.getElementById('gameTitle').textContent=g.name;document.getElementById('gameDesc').textContent=g.desc;document.getElementById('gameCover').textContent=g.emoji;showPage('game')}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),2500)}
+const faces=['🙂','😎','😀','😐','😏','🤖','😄','😮'];const colors=['#477cff','#e65b6b','#39a77f','#e0a13e','#8b67d9','#252b3c','#e6e6e6','#27a9b8'];
+let face='🙂',shirt='#477cff';
+document.getElementById('faces').innerHTML=faces.map(f=>`<button class="faceBtn ${f===face?'selected':''}" onclick="setFace('${f}',this)">${f}</button>`).join('');
+document.getElementById('shirts').innerHTML=colors.map(c=>`<button class="swatch ${c===shirt?'selected':''}" style="background:${c}" onclick="setShirt('${c}',this)" aria-label="Chọn màu áo"></button>`).join('');
+function setFace(f,b){face=f;document.getElementById('avatarFace').textContent=f;document.querySelectorAll('.faceBtn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function setShirt(c,b){shirt=c;document.getElementById('avatarBody').style.background=c;document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function saveAvatar(){let n=document.getElementById('displayName').value||'Người chơi mới';localStorage.setItem('roblixxAvatar',JSON.stringify({face,shirt,n}));toast('Đã lưu avatar trên thiết bị này!')}
+function loadAvatar(){try{let a=JSON.parse(localStorage.getItem('roblixxAvatar'));if(!a)return;face=a.face;shirt=a.shirt;document.getElementById('avatarFace').textContent=face;document.getElementById('avatarBody').style.background=shirt;document.getElementById('displayName').value=a.n;document.querySelectorAll('.faceBtn').forEach(b=>b.classList.toggle('selected',b.textContent===face));document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('selected',b.style.background===shirt))}catch(e){}}
+document.getElementById('homeGames').innerHTML=games.slice(0,4).map(card).join('');renderGames();loadAvatar();
+</script>
+</body>
+</html>
